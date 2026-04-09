@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Yandex Eats exam</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <span class="yandex">Yandex</span>
+          <span class="at-sign">@</span>
+          <span class="eats">Eats</span>
+        </div>
+
+        <div class="search-box">
+          <i class="fa fa-search"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Eats xizmatida qidirish"
+          />
+          <i class="fa-solid fa-circle-xmark" id="clearBtn"></i>
+        </div>
+
+        <button class="location-btn">
+          <i class="fa-solid fa-location-arrow"></i>
+          <span>Manzilni kiriting</span>
+        </button>
+
+        <div class="header-right">
+          <div class="icon-item notification-wrapper">
+            <i class="fa-regular fa-bell" id="bellIcon"></i>
+            <div class="notification-dropdown" id="notificationMenu">
+              <h3>Bildirishnomalar</h3>
+              <div class="notification-content">
+                <p>Bildirishnomalar yo‘q</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="icon-item lang-wrapper">
+            <i class="fa-solid fa-globe" id="langIcon"></i>
+            <div class="lang-dropdown" id="langMenu">
+              <div class="lang-option" data-lang="ru">
+                Русский <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="lang-option active" data-lang="uz">
+                O'zbek <i class="fa-solid fa-circle-check"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="avatar-wrapper" id="userAvatar">
+            <div class="avatar-inner">
+              <img src="images/img_avatar_1.png" alt="avatar" />
+            </div>
+            <div class="user-dropdown" id="userMenu">
+              <div class="user-header">
+                <div class="user-info">
+                  <h3>Foydalanuvchi</h3>
+                  <p>Profil <i class="fa-solid fa-chevron-right"></i></p>
+                </div>
+                <div class="plus-points">
+                  0 <i class="fa-solid fa-plus"></i>
+                </div>
+              </div>
+              <div class="menu-items">
+                <div class="menu-item">
+                  <i class="fa-solid fa-list"></i> Buyurtmalar
+                </div>
+                <div class="menu-item logout">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i> Chiqish
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero-section">
+      <div class="container">
+        <div class="promo-grid" id="promoContainer"></div>
+
+        <div class="section-title">
+          <h2>Do'konlar</h2>
+          <button class="hammasi-btn">Hammasi</button>
+        </div>
+
+        <div class="slider-wrapper">
+          <button class="nav-btn prev" id="prevBtn">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div class="shops-container" id="shopsSlider"></div>
+          <button class="nav-btn next" id="nextBtn">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="filter-section">
+          <h3>Buyurtma qilish</h3>
+          <div class="filter-bar-container">
+            <div class="filter-items" id="filterItems"></div>
+
+            <button class="sort-btn">
+              <i class="fa-solid fa-sliders"></i> Saralash
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
