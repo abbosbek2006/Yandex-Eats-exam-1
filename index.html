@@ -3,120 +3,1897 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Yandex Eats exam</title>
     <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <title>Yandex Eats</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="header">
-      <div class="header-container">
-        <div class="logo">
-          <span class="yandex">Yandex</span>
-          <span class="at-sign">@</span>
-          <span class="eats">Eats</span>
+    <header class="main-header">
+      <div class="header-inner">
+        <div class="logo">Yandex <span>@</span> Eats</div>
+
+        <div class="search-container">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="mainSearch"
+              placeholder="Eats xizmatida qidirish"
+            />
+            <button id="clearBtn" class="clear-search-btn" type="button">
+              &times;
+            </button>
+          </div>
         </div>
 
-        <div class="search-box">
-          <i class="fa fa-search"></i>
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Eats xizmatida qidirish"
-          />
-          <i class="fa-solid fa-circle-xmark" id="clearBtn"></i>
+        <div class="location-container dropdown-item">
+          <button class="btn-location" id="locationBtn">
+            <span class="loc-arrow">➤</span>
+            <span id="currentLocation">Manzilni kiriting</span>
+          </button>
+          <div class="dropdown-menu location-menu">
+            <div class="menu-item">Toshkent</div>
+            <div class="menu-item">Samarqand</div>
+            <div class="menu-item">Buxoro</div>
+            <div class="menu-item">Navoiy</div>
+            <div class="menu-item">Jizzax</div>
+            <div class="menu-item">Qashqadaryo</div>
+            <div class="menu-item">Surxondaryo</div>
+            <div class="menu-item">Qoraqalpog'iston</div>
+            <div class="menu-item">Namangan</div>
+            <div class="menu-item">Sirdaryo</div>
+            <div class="menu-item">Farg'ona</div>
+            <div class="menu-item">Andijon</div>
+            <div class="menu-item">Xorazim</div>
+          </div>
         </div>
 
-        <button class="location-btn">
-          <i class="fa-solid fa-location-arrow"></i>
-          <span>Manzilni kiriting</span>
-        </button>
-
-        <div class="header-right">
-          <div class="icon-item notification-wrapper">
-            <i class="fa-regular fa-bell" id="bellIcon"></i>
-            <div class="notification-dropdown" id="notificationMenu">
-              <h3>Bildirishnomalar</h3>
-              <div class="notification-content">
+        <div class="nav-actions">
+          <div class="dropdown-item" id="notifDropdown">
+            <button class="icon-btn trigger">🔔</button>
+            <div class="dropdown-menu notif-panel">
+              <div class="notif-header">
+                <h2>Bildirishnomalar</h2>
+              </div>
+              <div class="notif-content">
                 <p>Bildirishnomalar yo‘q</p>
               </div>
             </div>
           </div>
 
-          <div class="icon-item lang-wrapper">
-            <i class="fa-solid fa-globe" id="langIcon"></i>
-            <div class="lang-dropdown" id="langMenu">
-              <div class="lang-option" data-lang="ru">
-                Русский <i class="fa-solid fa-circle-check"></i>
-              </div>
-              <div class="lang-option active" data-lang="uz">
-                O'zbek <i class="fa-solid fa-circle-check"></i>
-              </div>
+          <div class="dropdown-item" id="langDropdown">
+            <button class="icon-btn trigger">🌐</button>
+            <div class="dropdown-menu lang-panel">
+              <ul class="selectable-list">
+                <li class="menu-item">Русский</li>
+                <li class="menu-item">English</li>
+                <li class="menu-item">Հայերեն</li>
+                <li class="menu-item active">
+                  <span>o‘zbek</span>
+                  <span class="check-icon">✔</span>
+                </li>
+                <li class="menu-item">Қазақ</li>
+                <li class="menu-item">Кыргызча</li>
+                <li class="menu-item">ქართული</li>
+              </ul>
             </div>
           </div>
 
-          <div class="avatar-wrapper" id="userAvatar">
-            <div class="avatar-inner">
-              <img src="images/img_avatar_1.png" alt="avatar" />
-            </div>
-            <div class="user-dropdown" id="userMenu">
-              <div class="user-header">
-                <div class="user-info">
-                  <h3>Foydalanuvchi</h3>
-                  <p>Profil <i class="fa-solid fa-chevron-right"></i></p>
+          <div class="dropdown-item">
+            <button class="avatar-btn trigger" id="profileBtn">
+              <img src="images/img avatar 1.png" alt="User" />
+            </button>
+
+            <div class="dropdown-menu profile-panel">
+              <a href="/profile" class="profile-header">
+                <div class="user-meta">
+                  <span class="user-name">Abbos Erkinov</span>
+                  <span class="view-profile">Profilda ➤</span>
                 </div>
-                <div class="plus-points">
-                  0 <i class="fa-solid fa-plus"></i>
-                </div>
-              </div>
-              <div class="menu-items">
-                <div class="menu-item">
-                  <i class="fa-solid fa-list"></i> Buyurtmalar
-                </div>
-                <div class="menu-item logout">
-                  <i class="fa-solid fa-arrow-right-from-bracket"></i> Chiqish
-                </div>
-              </div>
+                <div class="plus-badge">Plus</div>
+              </a>
+
+              <ul class="profile-links">
+                <li>
+                  <a href="/orders"><i class="icon">📋</i> Buyurtmalar</a>
+                </li>
+                <li>
+                  <a href="/favorites"
+                    ><i class="icon">🔖</i> Saqlangan joylar</a
+                  >
+                </li>
+                <li>
+                  <a href="/promocodes"><i class="icon">🎫</i> Promokodlar</a>
+                </li>
+                <li>
+                  <a href="/addresses"><i class="icon">📍</i> Manzillarim</a>
+                </li>
+                <li>
+                  <a href="/tasks"><i class="icon">🏆</i> Vazifalar</a>
+                </li>
+
+                <li class="divider"></li>
+
+                <li>
+                  <a href="/split" class="sub-text">
+                    <i class="icon">🌓</i>
+                    <div>
+                      <span>Yandex Split</span>
+                      <small>Shaxsiy kabinetga kirish</small>
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/support" class="sub-text">
+                    <i class="icon">✖</i>
+                    <div>
+                      <span>Yaqindagi yordam</span>
+                      <small>Yandexning ijtimoiy loyihasi</small>
+                    </div>
+                  </a>
+                </li>
+
+                <li class="divider"></li>
+
+                <li>
+                  <a href="/courier"><i class="icon">💰</i> Kuryer bo‘lish</a>
+                </li>
+                <li>
+                  <a href="/work"
+                    ><i class="icon">💼</i> Yandex Eats’da ishlash</a
+                  >
+                </li>
+                <li>
+                  <a href="/id"
+                    ><i class="icon">🆔</i> Yandex ID hisobi
+                    <span class="arrow-right">➤</span></a
+                  >
+                </li>
+
+                <li class="divider"></li>
+
+                <li>
+                  <a href="/logout" class="logout-link"
+                    ><i class="icon">🚪</i> Chiqish</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
     </header>
 
-    <main class="hero-section">
-      <div class="container">
-        <div class="promo-grid" id="promoContainer"></div>
+    <!-- Hero Section Code -->
 
-        <div class="section-title">
-          <h2>Do'konlar</h2>
-          <button class="hammasi-btn">Hammasi</button>
+    <div class="container">
+      <section class="banners-section">
+        <button class="slider-btn prev hero-prev">&#10094;</button>
+
+        <div class="banners-grid hero-slider" id="heroSlider">
+          <div class="banner-card">
+            <img
+              src="images/img hero card promo 11.webp"
+              alt="Promo Banner 1"
+            />
+          </div>
+
+          <div class="banner-card">
+            <img src="images/img hero card promo 2.webp" alt="Promo Banner 2" />
+          </div>
+
+          <div class="banner-card">
+            <img src="images/img hero card promo 3.webp" alt="Promo Banner 3" />
+          </div>
+        </div>
+        <button class="slider-btn next hero-next">&#10095;</button>
+      </section>
+
+      <section class="shops-section">
+        <div class="section-header">
+          <h2>Do‘konlar</h2>
+          <a href="#" class="all-link">Hammasi</a>
         </div>
 
         <div class="slider-wrapper">
-          <button class="nav-btn prev" id="prevBtn">
-            <i class="fa-solid fa-chevron-left"></i>
+          <button class="slider-btn prev" id="prevBtn" disabled>
+            &#10094;
           </button>
-          <div class="shops-container" id="shopsSlider"></div>
-          <button class="nav-btn next" id="nextBtn">
-            <i class="fa-solid fa-chevron-right"></i>
+
+          <div class="slider-container" id="shopSlider">
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 1.jpg" />
+              </div>
+              <h3>OXYmed</h3>
+              <p>★ 4.8 • 15-25 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 2.jpg" />
+              </div>
+              <h3>Savii</h3>
+              <p>★ 4.7 • 20-30 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 3.jpg" />
+              </div>
+              <h3>Baraka</h3>
+              <p>★ 4.5 • 1-1.5 st</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 4.jpg" />
+              </div>
+              <h3>Cremona</h3>
+              <p>★ 4.9 • 40-50 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 5.png" />
+              </div>
+              <h3>Do'kon 5</h3>
+              <p>★ 4.4 • 10-20 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 6.jpg" />
+              </div>
+              <h3>Do'kon 6</h3>
+              <p>★ 4.6 • 15-30 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 7.jpg" />
+              </div>
+              <h3>Do'kon 7</h3>
+              <p>★ 4.2 • 20-40 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 8.jpg" />
+              </div>
+              <h3>Do'kon 8</h3>
+              <p>★ 4.8 • 10-15 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 9.png" />
+              </div>
+              <h3>Do'kon 9</h3>
+              <p>★ 4.5 • 30-50 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 10.png" />
+              </div>
+              <h3>Do'kon 10</h3>
+              <p>★ 4.3 • 5-15 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 11.png" />
+              </div>
+              <h3>Do'kon 11</h3>
+              <p>★ 4.7 • 12-24 daqiqa</p>
+            </div>
+            <div class="shop-card">
+              <div class="shop-img">
+                <img src="images/img hero 2 card 12.png" />
+              </div>
+              <h3>Do'kon 12</h3>
+              <p>★ 4.9 • 10-20 daqiqa</p>
+            </div>
+          </div>
+
+          <button class="slider-btn next" id="nextBtn">&#10095;</button>
+        </div>
+      </section>
+
+      <section class="filter-section">
+        <h2>Buyurtma qilish</h2>
+        <div class="filter-bar">
+          <div class="filter-options">
+            <button class="filter-btn active" data-filter="all">Hammasi</button>
+            <button class="filter-btn" data-filter="takeaway">
+              Olib ketish
+            </button>
+            <button class="filter-btn" data-filter="burger">Burgerlar</button>
+            <button class="filter-btn" data-filter="sushi">Sushi</button>
+            <button class="filter-btn" data-filter="pizza">Pitsa</button>
+            <button class="filter-btn" data-filter="vok">Vok</button>
+            <button class="filter-btn" data-filter="pasta">Pasta</button>
+            <button class="filter-btn" data-filter="lunch">Tushlik</button>
+            <button class="filter-btn" data-filter="georgian">Gruziya</button>
+            <button class="filter-btn" data-filter="italian">Italjan</button>
+          </div>
+          <button class="sort-btn"><span>⚙</span> Saralash</button>
+        </div>
+      </section>
+    </div>
+    <!-- Custom Section Code -->
+    <div class="container">
+      <section class="custom-section" id="for-you-area">
+        <div class="section-header">
+          <h2>Faqat siz uchun</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="foryou-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="foryou-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button
+                  class="heart-icon"
+                >
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">30-40 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">15-25 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">35-45 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">10-20 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">30-40 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">30-40 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">30-45 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">30-40 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">
+                  ❤️
+                </button>
+              </div>
+              <h3>PASTA-PASTA 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-20 daqiqa</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul yetkazib berish</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="foryou-next">
+            &#10095;
           </button>
         </div>
+      </section>
 
-        <div class="filter-section">
-          <h3>Buyurtma qilish</h3>
-          <div class="filter-bar-container">
-            <div class="filter-items" id="filterItems"></div>
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+      <!-- 2 -->
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+      <!-- 3 -->
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+      <!-- 3 -->
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+      <!-- 3 -->
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+      <!-- 3 -->
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+      <!-- 3 -->
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+      <!-- 3 -->
+      <section class="custom-section" id="fast-delivery-area">
+        <div class="section-header">
+          <h2>Tezkor yetkazish</h2>
+          <a href="#" class="hammasi-btn">Hammasi</a>
+        </div>
+        <div class="custom-slider-wrapper">
+          <button class="arrow-btn left-arrow" id="fast-prev" disabled>
+            &#10094;
+          </button>
+          <div class="custom-slider-container" id="fast-slider">
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 1</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-40%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 2</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.4</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="promo-badge">-20%</span
+                ><span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 3</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 4</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-30%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 5</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.7</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 6</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.2</span
+                ><span class="time-info">35-45 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-15%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 7</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.5</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 8</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.1</span
+                ><span class="time-info">30-40 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-10%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 9</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.8</span
+                ><span class="time-info">10-20 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 10</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.3</span
+                ><span class="time-info">25-35 min</span>
+              </div>
+              <div class="item-tags"><span class="promo-badge">-50%</span></div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 11</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.6</span
+                ><span class="time-info">20-30 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+            <div class="item-card">
+              <div class="item-img-box">
+                <img src="images/img section 1.png" /><button class="heart-icon">❤️</button>
+              </div>
+              <h3>Burger 12</h3>
+              <div class="item-meta">
+                <span class="rating-badge">★ 4.9</span
+                ><span class="time-info">15-25 min</span>
+              </div>
+              <div class="item-tags">
+                <span class="free-delivery">Bepul</span>
+              </div>
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" id="fast-next">&#10095;</button>
+        </div>
+      </section>
+    </div>
+    <!-- Footer Section Code -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="app-block">
+            <h2>Ilovada yanada qulayroq</h2>
 
-            <button class="sort-btn">
-              <i class="fa-solid fa-sliders"></i> Saralash
-            </button>
+            <div class="app-buttons">
+              <button class="store-btn">
+                <i class="fa-brands fa-apple"></i>
+                App Store
+              </button>
+
+              <button class="store-btn">
+                <i class="fa-brands fa-google-play"></i>
+                Play Store
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="footer-links">
+          <h3>Kompaniya haqida</h3>
+
+          <div class="links-grid">
+            <a href="#">Foydalanuvchi kelishuvi</a>
+            <a href="#">Kontaktlar</a>
+            <a href="#">Yetkazish</a>
+            <a href="#">Savol-javoblar</a>
+            <a href="#">Hamkorlik qilish</a>
+            <a href="#">Kuryerlik qilish</a>
+            <a href="#">Biznes uchun taom</a>
+            <a href="#">Plastikni qayta ishlash</a>
+            <a href="#">Yandex Go ilovasi orqali taom buyurtma qilish</a>
+            <a href="#"><i class="fa-solid fa-envelope"></i> Aloqa</a>
           </div>
         </div>
       </div>
-    </main>
 
+      <div class="footer-bottom">
+        <div class="container bottom-content">
+          <p>© 2023–2026 YANDEX EATS LLC</p>
+
+          <p>Yandex kompaniyasi loyihasi</p>
+        </div>
+      </div>
+
+      <!-- CHAT BUTTON  -->
+      <div class="chat-btn">
+        <i class="fa-solid fa-comment-dots"></i>
+      </div>
+      <button class="scroll-top-btn" id="scrollTopBtn">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+    </footer>
     <script src="script.js"></script>
   </body>
 </html>

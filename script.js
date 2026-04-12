@@ -1,232 +1,191 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // --- 1. Elementlarni e'lon qilish ---
-  const header = document.querySelector(".header");
-  const searchInput = document.querySelector(".search-box input");
-  const searchBox = document.querySelector(".search-box");
-  const clearBtn = document.getElementById("clearBtn");
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('mainSearch');
+    const clearBtn = document.getElementById('clearBtn');
+    const locationBtn = document.getElementById('locationBtn');
+    const locationText = document.getElementById('currentLocation');
 
-  const bellIcon = document.getElementById("bellIcon");
-  const notificationMenu = document.getElementById("notificationMenu");
-
-  const langIcon = document.getElementById("langIcon");
-  const langMenu = document.getElementById("langMenu");
-  const langOptions = document.querySelectorAll(".lang-option");
-
-  const userAvatar = document.getElementById("userAvatar");
-  const userMenu = document.getElementById("userMenu");
-
-  // --- 2. Header Skroll effekti ---
-  if (header) {
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 20) {
-        header.style.background = "rgba(17, 17, 17, 0.95)";
-        header.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.5)";
-        header.style.backdropFilter = "blur(8px)";
-      } else {
-        header.style.background = "#111111";
-        header.style.boxShadow = "none";
-        header.style.backdropFilter = "none";
-      }
-    });
-  }
-
-  // --- 3. Qidiruv paneli mantiqi ---
-  if (searchInput && searchBox && clearBtn) {
-    searchInput.addEventListener("focus", () => {
-      searchBox.style.background = "#2a2a2c";
-      searchBox.style.boxShadow = "0 0 0 2px rgba(252, 224, 0, 0.3)";
+    // 1. SEARCH 
+    searchInput.addEventListener('input', () => {
+        clearBtn.style.display = searchInput.value.trim() !== "" ? "block" : "none";
     });
 
-    searchInput.addEventListener("blur", () => {
-      searchBox.style.background = "#212122";
-      searchBox.style.boxShadow = "none";
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchInput.focus();
     });
 
-    searchInput.addEventListener("input", function () {
-      clearBtn.style.display = this.value.length > 0 ? "block" : "none";
-    });
-  }
+    // 2. UNIVERSAL DROPDOWN 
+    const dropdownItems = document.querySelectorAll('.dropdown-item');
 
-  if (clearBtn && searchInput) {
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      clearBtn.style.display = "none";
-      searchInput.focus();
-    });
-  }
+    dropdownItems.forEach(item => {
+        const btn = item.querySelector('button');
+        const menu = item.querySelector('.dropdown-menu');
 
-  // --- 4. Dropdown menyular (Bell, Lang, Avatar) ---
-  const closeAllMenus = () => {
-    if (notificationMenu) notificationMenu.classList.remove("active");
-    if (langMenu) langMenu.classList.remove("active");
-    if (userMenu) userMenu.classList.remove("active");
-    const yanaDropdown = document.getElementById("yanaDropdown");
-    if (yanaDropdown) yanaDropdown.classList.remove("active");
-  };
-
-  // Qo'ng'iroqcha
-  if (bellIcon && notificationMenu) {
-    bellIcon.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isActive = notificationMenu.classList.contains("active");
-      closeAllMenus();
-      if (!isActive) notificationMenu.classList.add("active");
-    });
-  }
-
-  // Til tanlash
-  if (langIcon && langMenu) {
-    langIcon.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isActive = langMenu.classList.contains("active");
-      closeAllMenus();
-      if (!isActive) langMenu.classList.add("active");
-    });
-  }
-
-  // Profil (Avatar)
-  if (userAvatar && userMenu) {
-    userAvatar.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isActive = userMenu.classList.contains("active");
-      closeAllMenus();
-      if (!isActive) userMenu.classList.add("active");
-    });
-  }
-
-  // --- 5. Promo Cards Yaratish ---
-  const promoData = [
-    {
-      type: "text",
-      bg: "#fce000",
-      title: "RET20",
-      text: "-20 000 so'm...",
-      img: "https://avatars.mds.yandex.net/get-eda/3503254/c901e74a6211116c47147814838618e7/orig",
-      btn: "Nusxalash",
-    },
-    {
-      type: "full-img",
-      img: "https://avatars.mds.yandex.net/get-eda/3503254/c901e74a6211116c47147814838618e7/orig",
-    },
-    {
-      type: "text",
-      bg: "#fce000",
-      title: "GO40",
-      text: "-40 000 so'm...",
-      img: "https://avatars.mds.yandex.net/get-eda/3503254/c901e74a6211116c47147814838618e7/orig",
-      btn: "Nusxa olish",
-    },
-  ];
-
-  const promoContainer = document.getElementById("promoContainer");
-  if (promoContainer) {
-    promoData.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "promo-card";
-      if (item.type === "text") {
-        card.style.background = item.bg;
-        card.innerHTML = `<div class="card-content"><div><h2>${item.title}</h2><p>${item.text}</p></div><button class="nusxa-btn">${item.btn}</button></div><img src="${item.img}">`;
-      } else {
-        card.innerHTML = `<img src="${item.img}" style="width:100%; object-fit:cover; border-radius:24px;">`;
-      }
-      promoContainer.appendChild(card);
-    });
-  }
-
-  // --- 6. Shops Slider ---
-  const shopsSlider = document.getElementById("shopsSlider");
-  const nextBtn = document.getElementById("nextBtn");
-  const prevBtn = document.getElementById("prevBtn");
-
-  if (shopsSlider && nextBtn && prevBtn) {
-    const names = ["Yandex Lavka", "Safia", "Makro", "Vet zoo planeta", "KFC"];
-    const colors = ["#00A5FF", "#D9B38C", "#4CAF50", "#FF8C00", "#FF5722"];
-    for (let i = 0; i < 20; i++) {
-      const shop = document.createElement("div");
-      shop.className = "shop-card";
-      shop.innerHTML = `<div class="shop-img" style="background:${colors[i % 5]}"><span style="font-weight:bold; font-size:24px; color:white">${names[i % 5]}</span></div><h4>${names[i % 5]}</h4><span>${(i + 1) * 5}-${(i + 2) * 5} daqiqa</span>`;
-      shopsSlider.appendChild(shop);
-    }
-
-    nextBtn.addEventListener("click", () => {
-      shopsSlider.scrollLeft += 300;
-      setTimeout(updateButtons, 500);
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.querySelectorAll('.dropdown-menu').forEach(m => {
+                if (m !== menu) m.classList.remove('active');
+            });
+            menu.classList.toggle('active');
+        });
     });
 
-    prevBtn.addEventListener("click", () => {
-      shopsSlider.scrollLeft -= 300;
-      setTimeout(updateButtons, 500);
+    // 3. 
+    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.addEventListener('click', (e) => {
+            const menuItem = e.target.closest('.menu-item');
+            if (!menuItem) return;
+
+            if (menu.classList.contains('location-menu')) {
+                locationText.innerText = menuItem.innerText;
+            }
+
+            menu.classList.remove('active');
+        });
+    });
+
+    // 4.
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown-item')) {
+            document.querySelectorAll('.dropdown-menu').forEach(m => {
+                m.classList.remove('active');
+            });
+        }
+    });
+});
+
+document.querySelectorAll('.profile-links a, .profile-header').forEach(link => {
+    link.addEventListener('click', (e) => {
+       
+        const panel = link.closest('.dropdown-menu');
+        if (panel) panel.classList.remove('active');
+        
+        console.log("O'tish manzili:", link.href);
+    });
+});
+
+
+// Hero Section Code
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.getElementById('shopSlider');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    let scrollAmount = 0;
+    const cardWidth = document.querySelector('.shop-card').offsetWidth + 15;
+
+    nextBtn.addEventListener('click', () => {
+        const maxScroll = slider.scrollWidth - slider.clientWidth;
+        if (scrollAmount < maxScroll) {
+            scrollAmount += cardWidth;
+            slider.scrollTo({ left: scrollAmount, behavior: 'smooth' });
+        }
+        updateButtons();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (scrollAmount > 0) {
+            scrollAmount -= cardWidth;
+            slider.scrollTo({ left: scrollAmount, behavior: 'smooth' });
+        }
+        updateButtons();
     });
 
     function updateButtons() {
-      prevBtn.style.display = shopsSlider.scrollLeft > 0 ? "flex" : "none";
-      const maxScroll = shopsSlider.scrollWidth - shopsSlider.clientWidth;
-      nextBtn.style.display =
-        shopsSlider.scrollLeft >= maxScroll - 5 ? "none" : "flex";
+        const maxScroll = slider.scrollWidth - slider.clientWidth;
+        prevBtn.disabled = scrollAmount <= 0;
+        nextBtn.disabled = scrollAmount >= maxScroll;
     }
-  }
 
-  const filters = [
-    "Hammasi",
-    "Olib ketish",
-    "Burgerlar",
-    "Sushi",
-    "Pitsa",
-    "Vok",
-    "Pasta",
-    "Tushlik",
-    "Gruziya",
-    "Italya",
-    "Yana",
-  ];
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
 
-  const filterItems = document.getElementById("filterItems");
-
-  if (filterItems) {
-    filters.forEach((f, idx) => {
-      const item = document.createElement("div");
-      item.className = `filter-item ${idx === 0 ? "active" : ""}`;
-
-      if (f === "Yana") {
-        item.id = "yanaBtn";
-        item.innerHTML = `${f} <i class="fa-solid fa-chevron-up" style="font-size: 12px; margin-left: 5px;"></i>`;
-
-        const dropdown = document.createElement("div");
-        dropdown.className = "yana-dropdown";
-        dropdown.id = "yanaDropdown";
-        dropdown.innerHTML = `
-            <div class="dropdown-item">Rus</div>
-            <div class="dropdown-item">O'zbek</div>
-            <div class="dropdown-item">Osiyo</div>
-            <div class="dropdown-item">Yaponiya</div>
-            <div class="dropdown-item">Xitoy</div>
-            <div class="dropdown-item">Qahva</div>
-            <div class="dropdown-item">Desertlar</div>
-        `;
-        item.appendChild(dropdown);
-      } else {
-        item.textContent = f;
-      }
-
-      item.addEventListener("click", (e) => {
-        if (f !== "Yana") {
-          document
-            .querySelectorAll(".filter-item")
-            .forEach((el) => el.classList.remove("active"));
-          item.classList.add("active");
-        } else {
-          e.stopPropagation();
-          const dd = document.getElementById("yanaDropdown");
-          if (dd) dd.classList.toggle("active");
-        }
-      });
-
-      filterItems.appendChild(item);
+            const filterValue = btn.getAttribute('data-filter');
+           
+            console.log("Tanlangan filter:", filterValue);
+            
+        });
     });
-  }
-
-  document.addEventListener("click", () => {
-    const dropdown = document.getElementById("yanaDropdown");
-    if (dropdown) dropdown.classList.remove("active");
-  });
 });
+
+// Custom Section Code
+
+function setupSlider(sliderId, prevBtnId, nextBtnId) {
+    const slider = document.getElementById(sliderId);
+    const prevBtn = document.getElementById(prevBtnId);
+    const nextBtn = document.getElementById(nextBtnId);
+
+    const step = 400; 
+
+    nextBtn.onclick = () => slider.scrollBy({ left: step, behavior: 'smooth' });
+    prevBtn.onclick = () => slider.scrollBy({ left: -step, behavior: 'smooth' });
+    nextBtn.onclick = () => slider.scrollBy({ left: step, behavior: 'smooth' });
+    prevBtn.onclick = () => slider.scrollBy({ left: -step, behavior: 'smooth' });
+    nextBtn.onclick = () => slider.scrollBy({ left: step, behavior: 'smooth' });
+    prevBtn.onclick = () => slider.scrollBy({ left: -step, behavior: 'smooth' });
+    nextBtn.onclick = () => slider.scrollBy({ left: step, behavior: 'smooth' });
+    prevBtn.onclick = () => slider.scrollBy({ left: -step, behavior: 'smooth' });
+    nextBtn.onclick = () => slider.scrollBy({ left: step, behavior: 'smooth' });
+    prevBtn.onclick = () => slider.scrollBy({ left: -step, behavior: 'smooth' });
+    nextBtn.onclick = () => slider.scrollBy({ left: step, behavior: 'smooth' });
+    prevBtn.onclick = () => slider.scrollBy({ left: -step, behavior: 'smooth' });
+
+    slider.onscroll = () => {
+      
+        prevBtn.disabled = slider.scrollLeft <= 0;
+        
+        const isEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10;
+        nextBtn.disabled = isEnd;
+    };
+}
+
+// 
+setupSlider('foryou-slider', 'foryou-prev', 'foryou-next');
+setupSlider('fast-slider', 'fast-prev', 'fast-next');
+
+// 
+
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+window.onscroll = function() {
+  // Agar sahifa 300px dan ko'proq skroll bo'lsa, tugmani ko'rsat
+  if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+    scrollTopBtn.classList.add("show");
+  } else {
+    scrollTopBtn.classList.remove("show");
+  }
+};
+
+//
+scrollTopBtn.onclick = function() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth" 
+  });
+};
+
+// 
+
+const heroSlider = document.getElementById('heroSlider');
+const heroPrev = document.querySelector('.hero-prev');
+const heroNext = document.querySelector('.hero-next');
+
+if (heroSlider && heroPrev && heroNext) {
+    const step = heroSlider.clientWidth;
+
+    heroNext.onclick = () => {
+        heroSlider.scrollBy({ left: step, behavior: 'smooth' });
+    };
+
+    heroPrev.onclick = () => {
+        heroSlider.scrollBy({ left: -step, behavior: 'smooth' });
+    };
+}
