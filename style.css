@@ -617,6 +617,8 @@ body {
 }
 
 .item-card {
+  color: #ffffff;
+  text-decoration: none;
   min-width: calc(25% - 12px);
   transition: 0.3s;
 }
@@ -1218,3 +1220,5 @@ hr {
     font-size: 12px;
   }
 }
+
+ 

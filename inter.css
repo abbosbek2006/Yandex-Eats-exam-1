@@ -510,22 +510,57 @@ body {
 
 /* Right-sidebar Section Code */
 
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  max-height: 300px;   
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2b2b2b;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.cart-item-name {
+  font-size: 14px;
+}
+
+.cart-item-price {
+  font-size: 14px;
+  color: #ffd500;
+}
+
+.cart-total {
+  margin-top: 15px;
+  border-top: 1px solid #555;
+  padding-top: 10px;
+}
+
+.cart-total h3 {
+  color: #ffd500;
+}
+
 .right-sidebar {
   width: 320px;
-  height: calc(100vh - 70px);
   position: sticky;
   top: 70px;
   padding: 20px;
+  align-self: flex-start;
 }
 
 .cart-box {
   background: #3a3937;
   border-radius: 18px;
-  height: 100%;
   padding: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .cart-box h2 {
@@ -556,6 +591,7 @@ body {
 }
 
 .cart-footer {
+  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -602,6 +638,12 @@ body {
 
 /* Footer Section Code */
 
+.main,
+.footer .container {
+  max-width: 1400px;
+  margin: auto;
+}
+
 .footer {
   width: 100%;
   margin-top: 60px;
@@ -610,10 +652,16 @@ body {
   position: relative;
 }
 
-.container {
-  max-width: 1200px;
+.footer .container {
+  max-width: 1400px;
   margin: auto;
   padding: 40px 0;
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: auto;
+  padding: 40px 20px;
 }
 
 /* TOP */
@@ -823,6 +871,7 @@ hr {
     flex-direction: column;
     padding: 10px;
     gap: 20px;
+    
   }
 
   /* LEFT SIDEBAR YASHIRILADI */
